@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Pocket Bowl Team Creator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div id="banner" class="banner">
+    <canvas id="bannerLogo" class="pix" width="64" height="64" aria-label="Team logo"></canvas>
+    <div class="bname"><span id="bannerCity">CITY</span><b id="bannerName">NICKNAME</b></div>
+    <span id="bannerAbbr" class="abbr">ABC</span>
+    <span class="tag">TEAM CREATOR</span>
+  </div>
+  <nav id="tabs" class="tabs" role="tablist" aria-label="Sections"></nav>
+  <div id="tray" class="tray" aria-label="Colour swatches"></div>
+  <div id="armed" class="armed" hidden role="status"></div>
+</header>
+<div class="layout">
+<main id="view" class="view"></main>
+<aside id="gamepreview" class="gamepreview" aria-label="Game preview"></aside>
+</div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script src="assets/game_data.js"></script>
+<script src="assets/portraits.js"></script>
+<script src="imgproc.js"></script>
+<script src="teamcode.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+<script src="madden.js"></script>
+<script src="preview.js"></script>
+<script>GamePreview.mount();</script>
+</body>
+</html>
