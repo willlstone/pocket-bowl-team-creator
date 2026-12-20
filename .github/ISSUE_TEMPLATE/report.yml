@@ -1,0 +1,35 @@
+name: Report a team
+description: Tell us about a team that shouldn't be in the gallery.
+title: "Report: team "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This post is public: please leave out personal details.
+  - type: input
+    id: team
+    attributes:
+      label: Which team
+      description: Its number in the gallery.
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: What's wrong with it
+      options:
+        - It copies a real team, school, logo or brand
+        - It has a real person in it
+        - It's hateful, sexual or bullying
+        - It's my work, used without my permission
+        - It doesn't work in the game
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+    validations:
+      required: false

@@ -1,0 +1,34 @@
+name: Share a team
+description: Send a team to the Pocket Bowl community gallery.
+title: "Team: "
+labels: ["team"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A person looks at every team before it goes in the gallery. This post is public.
+  - type: textarea
+    id: code
+    attributes:
+      label: Team code
+      description: "It starts with PB1-. If this is empty, paste: the Team Creator has already copied it for you."
+    validations:
+      required: true
+  - type: input
+    id: by
+    attributes:
+      label: Your name in the gallery
+      description: Optional, 24 characters at most. Use a nickname, not your full name.
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: The rules
+      options:
+        - label: The team is my own idea. It has no real team, school, league or brand in it, no real logo, and no real people on its roster.
+          required: true
+        - label: It has nothing hateful, sexual or bullying in it.
+          required: true
+        - label: Anyone may use it in Pocket Bowl, and it can be taken out of the gallery at any time.
+          required: true

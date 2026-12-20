@@ -1,0 +1,52 @@
+# The label "approved" adds a checked team to the gallery; "removed" takes it out. Only people with access to this repo can label.
+name: Publish a team
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  publish:
+    if: github.event.label.name == 'approved' || github.event.label.name == 'removed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      LABEL: ${{ github.event.label.name }}
+      BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The check's comment
+        run: |
+          gh api "repos/$REPO/issues/$NUMBER/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pocket-bowl-check -->"))) | .body' > "$RUNNER_TEMP/checked.txt"
+      - name: Change the gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$LABEL" = approved ]; then what=publish; else what=remove; fi
+          # several teams approved at once each run this: start again from the newest gallery until the push goes in
+          for try in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin "$BRANCH"
+            git reset -q --hard "origin/$BRANCH"
+            if ! python3 community.py "$what" --event "$GITHUB_EVENT_PATH" --checked "$RUNNER_TEMP/checked.txt" --out "$RUNNER_TEMP/why.md" --teams teams; then
+              [ -s "$RUNNER_TEMP/why.md" ] && gh issue comment "$NUMBER" --repo "$REPO" --body-file "$RUNNER_TEMP/why.md"
+              exit 1
+            fi
+            git add -A teams
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Gallery: $what team $NUMBER"
+            if git push -q origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep $((RANDOM % 5 + try))
+          done
+          exit 1
+      - name: Tell its maker
+        run: |
+          if [ "$LABEL" = approved ]; then
+            gh issue close "$NUMBER" --repo "$REPO" --reason completed --comment "It's in the [gallery](https://willlstone.github.io/pocket-bowl-team-creator/community.html#team=$NUMBER) (give it about five minutes). Thank you!"
+          else
+            gh issue close "$NUMBER" --repo "$REPO" --reason "not planned" --comment "This team has been taken out of the gallery."
+          fi
