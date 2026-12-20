@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A person looks at every team before it goes in the gallery. This post is public.
+        A person looks at every team before it goes in the gallery. This post is public. The [community rules](https://willlstone.github.io/pocketbowl/rules/) say what's allowed.
   - type: textarea
     id: code
     attributes:
