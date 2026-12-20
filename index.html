@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1428">
+<title>Pocket Bowl Team Creator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#team" aria-label="Pocket Bowl Team Creator">
+    <canvas id="brandMark" class="pix wordmark" width="130" height="9" aria-hidden="true"></canvas>
+    <span class="brandsub">TEAM CREATOR</span>
+  </a>
+  <a class="btn ghost navlink" href="community.html">COMMUNITY</a>
+  <button type="button" id="fileBtn" class="btn ghost">OPEN / NEW</button>
+</header>
+<nav id="steps" class="steps" aria-label="Steps"></nav>
+<div id="armed" class="armed" hidden role="status"></div>
+<div class="stage">
+  <aside id="side" class="side" aria-label="Preview">
+    <div id="card" class="card">
+      <div id="banner" class="banner">
+        <div class="slab">
+          <canvas id="bannerLogo" class="pix" width="64" height="64" aria-label="Team logo"></canvas>
+          <div class="bname"><span id="bannerCity">CITY</span><b id="bannerName">NICKNAME</b></div>
+        </div>
+        <span id="bannerAbbr" class="abbr">ABC</span>
+        <span id="gpToggle" class="gptoggle"></span>
+        <button type="button" id="cardToggle" class="iconbtn" aria-expanded="true" aria-controls="cardBody" aria-label="Hide the preview pictures">&#9662;</button>
+      </div>
+      <div id="cardBody" class="cardbody">
+        <span id="cardSet" class="cardset">HOME SET</span>
+        <figure><canvas id="pvHelmetL" class="pix" width="320" height="260"></canvas><figcaption>HIS LEFT</figcaption></figure>
+        <figure><canvas id="pvHelmetR" class="pix" width="320" height="260"></canvas><figcaption>HIS RIGHT</figcaption></figure>
+        <figure><canvas id="pvFront" class="pix" width="200" height="300"></canvas><figcaption>FRONT</figcaption></figure>
+        <figure><canvas id="pvBack" class="pix" width="200" height="300"></canvas><figcaption>BACK</figcaption></figure>
+      </div>
+    </div>
+    <div id="gamepreview" class="gamepreview" aria-label="Game preview"></div>
+  </aside>
+  <main id="view" class="view"></main>
+</div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script src="assets/game_data.js"></script>
+<script src="assets/portraits.js"></script>
+<script src="imgproc.js"></script>
+<script src="teamcode.js"></script>
+<script src="draw.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+<script src="preview.js"></script>
+<script>GamePreview.mount();</script>
+</body>
+</html>
